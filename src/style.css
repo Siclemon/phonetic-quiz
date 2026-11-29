@@ -384,7 +384,7 @@ dialog {
 				}
 
 				figure {
-					margin-top: 60px;
+					margin: 60px auto 0;
 				}
 
 				#difficulty__chart {
@@ -588,7 +588,7 @@ dialog {
 			}
 		}
 
-		#untagged-tooltip {
+		#untagged-tooltip-btn {
 			background: none;
 			font-size: 1rem;
 			font-style: italic;
@@ -609,6 +609,28 @@ dialog {
 				line-height: 1em;
 				font-style: normal;
 				margin-right: 0.5ch;
+			}
+		}
+
+		#untagged-tooltip {
+			filter: 
+				drop-shadow(-1px -1px 0 var(--surface-color))
+				drop-shadow(1px -1px 0 var(--surface-color))
+				drop-shadow(-1px 1px 0 var(--surface-color))
+				drop-shadow(1px 1px 0 var(--surface-color))
+				drop-shadow(1px 1px 5px #0004);
+			position-area: top;
+			background: none;
+			border: none;
+
+			div {
+				max-width: 50ch;
+				background-color: var(--txt-color);
+				color: var(--surface-color);
+				border-radius: 3px;
+				padding: 8px;
+				padding-bottom: calc(8px + 0.8em);
+				clip-path: polygon(0 0, 100% 0, 100% calc(100% - 0.8em), calc(50% + 0.8em) calc(100% - 0.8em), 50% 100%, calc(50% - 0.8em) calc(100% - 0.8em), 0 calc(100% - 0.8em));
 			}
 		}
 	}
