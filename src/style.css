@@ -52,6 +52,11 @@ button {
 	overflow: hidden;
 	--dash-color: color-mix(in oklch, var(--txt-color) 35%, var(--surface-color));
 
+	&.inactive {
+		color: color-mix(in oklab, var(--txt-color) 50%, var(--surface-color));
+		text-decoration: line-through;
+	}
+
 	&::before,
 	&::after {
 		content: "";
@@ -400,6 +405,11 @@ dialog {
 
 			&:focus-visible {
 				text-decoration: underline;
+			}
+
+			&.inactive {
+				text-decoration: line-through;
+				color: color-mix(in oklab, var(--txt-color) 50%, var(--surface-color));
 			}
 		}
 	}
