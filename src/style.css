@@ -184,10 +184,12 @@ form {
 
 		&.correct {
 			border-color: var(--correct-color);
+			background-color: color-mix(in oklab, var(--correct-color) 5%, var(--surface-color));
 		}
-
+		
 		&.incorrect {
 			border-color: var(--incorrect-color);
+			background-color: color-mix(in oklab, var(--incorrect-color) 5%, var(--surface-color));
 		}
 
 		&:focus {

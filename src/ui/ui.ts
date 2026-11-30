@@ -1,7 +1,8 @@
 import type { GameObject } from "../types/interfaces";
 
 export function answerFeedback(correct: boolean, input: HTMLInputElement): void {
-    input.classList = 'form__input ' + (correct ? 'correct' : 'incorrect');
+    input.classList.toggle('correct', correct);
+    input.classList.toggle('incorrect', !correct);
 }
 
 export function resetAnswerFeedback(input: HTMLInputElement): void {
