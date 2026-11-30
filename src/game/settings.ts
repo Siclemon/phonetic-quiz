@@ -21,9 +21,11 @@ export function setupSettingsDialog(): void {
         // updateDevice(isMobile.matches)
         if (removeOpening) removeOpening();
         if (isMobile.matches) {
+            if (isDialogOpen()) switchDialog(settingsDesktop, settingsMobile);
             removeOpening = setupOpening(settingsMobile, openButton);
         }
         else {
+            if (isDialogOpen()) switchDialog(settingsMobile, settingsDesktop);
             removeOpening = setupOpening(settingsDesktop, openButton);
         }
         moveContent(isMobile.matches)
@@ -38,6 +40,15 @@ export function setupSettingsDialog(): void {
     //remove automatic focus on close button when opening
     // settingsDialog.focus();
     // settingsDialog.blur();
+}
+
+function isDialogOpen(): boolean {
+    return document.querySelector('dialog:modal') !== null;
+}
+
+function switchDialog(from: HTMLDialogElement, to: HTMLDialogElement): void {
+    from.close();
+    to.showModal();
 }
 
 function setupPreferencesSettings(): void {
