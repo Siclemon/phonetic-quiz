@@ -1,28 +1,76 @@
-import { setupOpening, setupClosing, fillSliderProgress, showFrequencies } from "../ui/settings";
-import { retrieveSliderValues, saveFrequencies, saveInputValue } from "./data";
+import { setupOpening, setupClosing, fillSliderProgress, showFrequencies, createDialectsInputs, moveContent, setupDesktopTab, setupMobileSubdialogs, isDialogOpen, switchDialog, closeMobileSubdialogs } from "../ui/settings";
+import { DIALECTS, retrievePreferredTags, retrieveSliderValues, saveFrequencies, saveInputValue, savePreferredTags } from "./data";
 
-export function setupDialog(): void {
-    const settingsDialog = document.getElementById('settings') as HTMLDialogElement;
+export function setupSettingsDialog(newRound: () => void): void {
+    const isMobile = window.matchMedia("(max-width: 600px)");
+
+    const openButton = document.getElementById('open_settings') as HTMLButtonElement;
+
+    const settingsMobile: HTMLDialogElement = document.getElementById('mobile-settings') as HTMLDialogElement;
+    const settingsDesktop: HTMLDialogElement = document.getElementById('desktop-settings') as HTMLDialogElement;
+
+    const closeButtonMobile = document.getElementById('mobile-settings-close') as HTMLButtonElement;
+    const closeButtonDesktop = document.getElementById('desktop-settings-close') as HTMLButtonElement;
+
+    setupMobileSubdialogs();
+    setupDesktopTab(settingsDesktop);
+
+    let removeOpening: () => void;
+
+    isMobile.addEventListener('change', () => {
+        if (removeOpening) removeOpening();
+        if (isMobile.matches) {
+            if (isDialogOpen()) switchDialog(settingsDesktop, settingsMobile);
+            removeOpening = setupOpening(settingsMobile, openButton);
+        }
+        else {
+            if (isDialogOpen()) {
+                switchDialog(settingsMobile, settingsDesktop);
+                closeMobileSubdialogs();
+            }
+            removeOpening = setupOpening(settingsDesktop, openButton);
+        }
+        moveContent(isMobile.matches);
+    });
+    isMobile.dispatchEvent(new Event('change'));
 
     setupDifficultySettings();
-    setupOpening(settingsDialog);
-    setupClosing(settingsDialog);
+    setupPreferencesSettings();
+    setupClosing(settingsMobile, closeButtonMobile, isMobile.matches, newRound);
+    setupClosing(settingsDesktop, closeButtonDesktop, isMobile.matches, newRound);
 
     //remove automatic focus on close button when opening
-    settingsDialog.focus();
-    settingsDialog.blur();
+    // settingsDialog.focus();
+    // settingsDialog.blur();
 }
 
-function setupDifficultySettings() {
-    const diffSlider = document.getElementById('settings__diff') as HTMLInputElement;
-    const spreadSlider = document.getElementById('settings__spread') as HTMLInputElement;
+function setupPreferencesSettings(): void {
+    const inputs: HTMLInputElement[] = createDialectsInputs(DIALECTS);
+    for (const input of inputs) {
+        const preferredTags = retrievePreferredTags();
+        input.checked = preferredTags.includes(input.id);
+
+        input.addEventListener('click', () => {
+            const tags: string[] = [];
+            for (const input of inputs) {
+                if (input.checked) tags.push(input.id);
+            }
+            savePreferredTags(tags);
+        });
+    }
+}
+
+function setupDifficultySettings(): void {
+    const diffSlider = document.getElementById('peak__input') as HTMLInputElement;
+    const spreadSlider = document.getElementById('variety__input') as HTMLInputElement;
 
     retrieveSliderValues(diffSlider, spreadSlider);
 
     [diffSlider, spreadSlider].forEach(slider => {
         slider.addEventListener('input', e => {
             const target: HTMLInputElement = e.target as HTMLInputElement;
-            const output: HTMLOutputElement = document.getElementById(`${target.id}__output`) as HTMLOutputElement;
+            const id = target.id.slice(0, -7);
+            const output: HTMLOutputElement = document.getElementById(`${id}__output`) as HTMLOutputElement;
             output.value = target.value;
 
             updateFrequencies(+diffSlider.value, +spreadSlider.value);
