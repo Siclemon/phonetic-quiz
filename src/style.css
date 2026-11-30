@@ -348,7 +348,7 @@ dialog {
 				color: var(--accent-color);
 			}
 
-			&:focus {
+			&:focus-visible {
 				outline: none;
 				text-decoration: underline var(--accent-color) 3px;
 				text-underline-offset: 2px;
@@ -378,6 +378,9 @@ dialog {
 				padding-left: 30px;
 				width: calc(100% + 22px);
 			}
+			&:focus-visible {
+				text-decoration: underline;
+			}
 		}
 	}
 
@@ -405,6 +408,10 @@ dialog {
 				#difficulty__chart {
 					background-color: color-mix(in oklch, var(--bg-color), var(--surface-color));
 				}
+			}
+
+			.dialects label:has(input:focus-visible) {
+				outline: 2px solid var(--txt-color);
 			}
 		}
 	}
@@ -611,6 +618,12 @@ dialog {
 			padding: 0;
 			margin-top: 16px;
 			opacity: 0.85;
+
+			&:focus-visible {
+				outline: none;
+				text-decoration: underline;
+				opacity: 1;
+			}
 
 			&::before {
 				content: "i";
