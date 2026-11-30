@@ -85,7 +85,7 @@ button {
 }
 
 body {
-	background-color: var(--bg-color) !important;
+	background-color: var(--bg-color);
 	margin: 0;
 
 	main {
@@ -165,7 +165,7 @@ form {
 		margin-bottom: 12px;
 		padding-bottom: 12px;
 		box-shadow: 1px 1px 5px 1px #0003;
-		background-color: var(--surface-color) !important;
+		background-color: var(--surface-color);
 
 		header {
 			text-align: center;
@@ -181,7 +181,7 @@ form {
 			justify-content: space-around;
 
 			label {
-				background-color: var(--bg-color) !important;
+				background-color: var(--bg-color);
 				border-radius: 50px;
 				padding: 3px 0 3px 8px;
 				user-select: none;
@@ -191,7 +191,7 @@ form {
 				}
 
 				&:has(input[type='checkbox']:checked) {
-					background-color: var(--accent-color) !important;
+					background-color: var(--accent-color);
 					color: var(--bg-color);
 				}
 
@@ -213,6 +213,10 @@ form {
 
 				&.given_pronunciation {
 					list-style: "➤";
+
+					&::marker {
+						color: var(--accent-color)
+					}
 				}
 
 				div {
@@ -338,6 +342,17 @@ dialog {
 			border: none;
 			background: none;
 			font-size: 2rem;
+			font-weight: 900;
+
+			&:hover {
+				color: var(--accent-color);
+			}
+
+			&:focus {
+				outline: none;
+				text-decoration: underline var(--accent-color) 3px;
+				text-underline-offset: 2px;
+			}
 		}
 	}
 
@@ -613,12 +628,8 @@ dialog {
 		}
 
 		#untagged-tooltip {
-			filter: 
-				drop-shadow(-0.5px -0.5px 0 var(--surface-color))
-				drop-shadow(0.5px -0.5px 0 var(--surface-color))
-				drop-shadow(-0.5px 0.5px 0 var(--surface-color))
-				drop-shadow(0.5px 0.5px 0 var(--surface-color))
-				drop-shadow(0.5px 0.5px 5px #0004);
+			filter:
+				drop-shadow(-0.5px -0.5px 0 var(--surface-color)) drop-shadow(0.5px -0.5px 0 var(--surface-color)) drop-shadow(-0.5px 0.5px 0 var(--surface-color)) drop-shadow(0.5px 0.5px 0 var(--surface-color)) drop-shadow(0.5px 0.5px 5px #0004);
 			position-area: top;
 			background: none;
 			border: none;
