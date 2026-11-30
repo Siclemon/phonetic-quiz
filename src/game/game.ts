@@ -1,5 +1,6 @@
 import type { Pronunciation, Word, GameObject } from '../types/interfaces.ts';
 import { retrieveFrequencies, retrievePreferredTags } from '../game/data.ts';
+import { showWord } from '../ui/ui.ts';
 
 export function getGameObject(dictionary: Word[], wordsList: string[][]): GameObject {
 
@@ -76,4 +77,10 @@ function isPreferred(pron: Pronunciation, preferredTags: string[]): boolean {
     if (preferredTags.length === 0) return true;
     if (isUntagged(pron)) return wantsUntagged(preferredTags);
     return pron.tags!.some(tag => preferredTags.includes(tag));
+}
+
+export function showWordInfo(guess: string, dictionary: Word[]): void {
+    const word = dictionary.find(word => word.word === guess);
+    if (!word) return;
+    showWord(word);
 }

@@ -140,6 +140,32 @@ button {
 		padding-bottom: calc(8px + 0.8em);
 		clip-path: polygon(0 0, 100% 0, 100% calc(100% - 0.8em), calc(50% + 0.8em) calc(100% - 0.8em), 50% 100%, calc(50% - 0.8em) calc(100% - 0.8em), 0 calc(100% - 0.8em));
 	}
+
+	&.up {
+		position-area: bottom;
+
+		div {
+			clip-path: polygon(0 100%,
+					100% 100%,
+					100% 0.8em,
+					calc(50% + 0.8em) 0.8em,
+					50% 0,
+					calc(50% - 0.8em) 0.8em,
+					0 0.8em);
+			padding: 8px;
+			padding-top: calc(8px + 0.8em);
+		}
+	}
+}
+
+#word-tooltip-btn {
+	/* margin: auto;
+	display: block; */
+	position-anchor: --input;
+	position-area: bottom span-right;
+	position: absolute;
+	margin-top: 2px;
+	margin-left: 1px;
 }
 
 body {
@@ -181,12 +207,13 @@ form {
 		border-radius: 3px;
 		grid-area: inp;
 		padding: 2px 3px;
+		anchor-name: --input;
 
 		&.correct {
 			border-color: var(--correct-color);
 			background-color: color-mix(in oklab, var(--correct-color) 5%, var(--surface-color));
 		}
-		
+
 		&.incorrect {
 			border-color: var(--incorrect-color);
 			background-color: color-mix(in oklab, var(--incorrect-color) 5%, var(--surface-color));
@@ -211,7 +238,7 @@ form {
 }
 
 .answers {
-	margin: 20px auto;
+	margin: 25px auto 0;
 
 	.answers__header {
 		text-align: center;
