@@ -115,3 +115,12 @@ export function setupMobileSubdialogs(): void {
         setupClosing(dial, back, true);
     }
 }
+
+export function isDialogOpen(): boolean {
+    return document.querySelector('dialog:modal') !== null;
+}
+
+export function switchDialog(from: HTMLDialogElement, to: HTMLDialogElement): void {
+    from.close();
+    to.showModal();
+}

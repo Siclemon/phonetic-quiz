@@ -1,4 +1,4 @@
-import { setupOpening, setupClosing, fillSliderProgress, showFrequencies, createDialectsInputs, moveContent, setupDesktopTab, setupMobileSubdialogs } from "../ui/settings";
+import { setupOpening, setupClosing, fillSliderProgress, showFrequencies, createDialectsInputs, moveContent, setupDesktopTab, setupMobileSubdialogs, isDialogOpen, switchDialog } from "../ui/settings";
 import { DIALECTS, retrievePreferredTags, retrieveSliderValues, saveFrequencies, saveInputValue, savePreferredTags } from "./data";
 
 export function setupSettingsDialog(): void {
@@ -18,7 +18,6 @@ export function setupSettingsDialog(): void {
     let removeOpening: () => void;
 
     isMobile.addEventListener('change', () => {
-        // updateDevice(isMobile.matches)
         if (removeOpening) removeOpening();
         if (isMobile.matches) {
             if (isDialogOpen()) switchDialog(settingsDesktop, settingsMobile);
@@ -28,7 +27,7 @@ export function setupSettingsDialog(): void {
             if (isDialogOpen()) switchDialog(settingsMobile, settingsDesktop);
             removeOpening = setupOpening(settingsDesktop, openButton);
         }
-        moveContent(isMobile.matches)
+        moveContent(isMobile.matches);
     });
     isMobile.dispatchEvent(new Event('change'));
 
@@ -40,15 +39,6 @@ export function setupSettingsDialog(): void {
     //remove automatic focus on close button when opening
     // settingsDialog.focus();
     // settingsDialog.blur();
-}
-
-function isDialogOpen(): boolean {
-    return document.querySelector('dialog:modal') !== null;
-}
-
-function switchDialog(from: HTMLDialogElement, to: HTMLDialogElement): void {
-    from.close();
-    to.showModal();
 }
 
 function setupPreferencesSettings(): void {
