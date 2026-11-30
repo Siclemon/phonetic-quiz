@@ -60,23 +60,19 @@ export function showWord(word: Word): void {
 }
 
 function createPronunciationsList2(word: Word) {
-    const ol = document.createElement('ol') as HTMLOListElement;
+    const ol = document.createElement('ul');
     for (const pron of word.pronunciations) {
-        const li = document.createElement('li') as HTMLLIElement;
-        const lidiv = document.createElement('div') as HTMLElement;
-        const ipa = document.createElement('span') as HTMLSpanElement;
-        ipa.textContent = pron.ipa;
-        lidiv.appendChild(ipa);
-        if (pron.tags)
-            for (const tag of pron.tags) {
-                const tagSpan = document.createElement('span') as HTMLSpanElement;
-                tagSpan.classList = 'tag';
-                tagSpan.textContent = tag;
-                lidiv.appendChild(tagSpan);
-            }
-        li.appendChild(lidiv);
+        const li = document.createElement('li');
+
+        li.textContent = pron.ipa;
+
+        if (pron.tags?.length) {
+            const span = document.createElement('span');
+            span.textContent = ' · ' + pron.tags.join(', ');
+            li.appendChild(span);
+        }
+
         ol.appendChild(li);
     }
-    ol.classList = 'hidden';
     return ol;
 }

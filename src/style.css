@@ -168,6 +168,21 @@ button {
 	margin-left: 1px;
 }
 
+#word-tooltip {
+	font-size: 0.975rem;
+
+	ul {
+		margin: 0;
+		padding: 4px;
+		list-style: none;
+	}
+	span {
+		font-size: 0.925rem;
+		opacity: 0.8;
+	}
+
+}
+
 body {
 	background-color: var(--bg-color);
 	margin: 0;
