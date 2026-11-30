@@ -85,6 +85,8 @@
                         <div><span>7</span></div>
                         <div><span>8</span></div>
                     </output>
+                    <div popover id="difficulty-tooltip" class="tooltip"><div>Each bar represents the general frequency of a word, from common (1) to rare (8). The height of the bar is the probability of getting a word from this category.</div></div>
+                    <button popovertarget="difficulty-tooltip" class="tooltip__btn">How to read the graph</button>
                 </figure>
             </section>
         </div>
@@ -99,8 +101,8 @@
                 <span class="label">Preferred Dialects:</span>
                 <div id="dialects-list" class="dialects">
                 </div>
-                <div popover id="untagged-tooltip"><div>Many pronunciations do not have a dialect tag, they usually represent standard US/UK pronunciation. It is recommended to keep this option checked.</div></div>
-                <button id="untagged-tooltip-btn" popovertarget="untagged-tooltip">What is untagged?</button>
+                <div popover id="untagged-tooltip" class="tooltip"><div>Many pronunciations do not have a dialect tag, they usually represent standard US/UK pronunciation. It is recommended to keep this option checked.</div></div>
+                <button id="untagged-tooltip-btn" popovertarget="untagged-tooltip" class="tooltip__btn">What is untagged?</button>
             </section>
         </div>
         <button class="settings__back button--mobile dark">Back</button>
