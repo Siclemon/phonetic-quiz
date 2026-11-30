@@ -1,7 +1,7 @@
-import { setupOpening, setupClosing, fillSliderProgress, showFrequencies, createDialectsInputs, moveContent, setupDesktopTab, setupMobileSubdialogs, isDialogOpen, switchDialog } from "../ui/settings";
+import { setupOpening, setupClosing, fillSliderProgress, showFrequencies, createDialectsInputs, moveContent, setupDesktopTab, setupMobileSubdialogs, isDialogOpen, switchDialog, closeMobileSubdialogs } from "../ui/settings";
 import { DIALECTS, retrievePreferredTags, retrieveSliderValues, saveFrequencies, saveInputValue, savePreferredTags } from "./data";
 
-export function setupSettingsDialog(): void {
+export function setupSettingsDialog(newRound: () => void): void {
     const isMobile = window.matchMedia("(max-width: 600px)");
 
     const openButton = document.getElementById('open_settings') as HTMLButtonElement;
@@ -24,7 +24,10 @@ export function setupSettingsDialog(): void {
             removeOpening = setupOpening(settingsMobile, openButton);
         }
         else {
-            if (isDialogOpen()) switchDialog(settingsMobile, settingsDesktop);
+            if (isDialogOpen()) {
+                switchDialog(settingsMobile, settingsDesktop);
+                closeMobileSubdialogs();
+            }
             removeOpening = setupOpening(settingsDesktop, openButton);
         }
         moveContent(isMobile.matches);
@@ -33,8 +36,8 @@ export function setupSettingsDialog(): void {
 
     setupDifficultySettings();
     setupPreferencesSettings();
-    setupClosing(settingsMobile, closeButtonMobile, isMobile.matches);
-    setupClosing(settingsDesktop, closeButtonDesktop, isMobile.matches);
+    setupClosing(settingsMobile, closeButtonMobile, isMobile.matches, newRound);
+    setupClosing(settingsDesktop, closeButtonDesktop, isMobile.matches, newRound);
 
     //remove automatic focus on close button when opening
     // settingsDialog.focus();

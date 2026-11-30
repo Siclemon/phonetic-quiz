@@ -4,8 +4,9 @@ export function setupOpening(dialog: HTMLDialogElement, button: HTMLButtonElemen
     return () => button.removeEventListener('click', openDialog);
 }
 
-export function setupClosing(dialog: HTMLDialogElement, button: HTMLButtonElement, animation: boolean): void {
+export function setupClosing(dialog: HTMLDialogElement, button: HTMLButtonElement, animation: boolean, callback?: () => void): void {
     button.addEventListener('click', () => {
+        if (callback) callback();
         closeDialog(dialog, animation);
     });
     dialog.addEventListener('click', e => {
@@ -19,7 +20,10 @@ export function setupClosing(dialog: HTMLDialogElement, button: HTMLButtonElemen
             e.clientX <= rect.right
         );
 
-        if (!clickedInDialog) closeDialog(dialog, animation);
+        if (!clickedInDialog) {
+            if (callback) callback();
+            closeDialog(dialog, animation);
+        }
     });
 }
 
@@ -123,4 +127,11 @@ export function isDialogOpen(): boolean {
 export function switchDialog(from: HTMLDialogElement, to: HTMLDialogElement): void {
     from.close();
     to.showModal();
+}
+
+export function closeMobileSubdialogs(): void {
+    const mobileDialogs = document.querySelectorAll('.dialog--sub') as NodeListOf<HTMLDialogElement>;
+    for (const dial of mobileDialogs) {
+        dial.close();
+    }
 }

@@ -9,20 +9,26 @@ async function main() {
     const label = document.querySelector('#game label') as HTMLLabelElement;
     const input = document.querySelector('#game input') as HTMLInputElement;
     const btn = document.querySelector('#game button') as HTMLButtonElement;
-    
+
     const dictionary: Word[] = await fetchDictionary();
     const wordsList: string[][] = await fetchWordsLists();
     endLoadingScreen();
 
-    // (document.getElementById('dialog-preferences') as HTMLDialogElement).showModal()
-
-    let gameObject: GameObject = getGameObject(dictionary, wordsList);
-
-    setupSettingsDialog();
-    setupForm(gameObject, input, label);
-
-    let guessing: boolean = true;
+    let gameObject: GameObject;
+    let guessing: boolean;
     
+    const newRound: () => void = (): void => {
+        gameObject = getGameObject(dictionary, wordsList);
+        setupForm(gameObject, input, label);
+        resetAnswerFeedback(input);
+        clearAnswers();
+        guessing = true;
+        updateButtonContent(guessing, btn);
+    };
+    
+    newRound();
+    setupSettingsDialog(newRound);
+
     btn.addEventListener('click', e => {
         e.preventDefault();
 
