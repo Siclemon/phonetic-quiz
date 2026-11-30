@@ -82,6 +82,11 @@ button {
 		color: var(--surface-color);
 		--dash-color: color-mix(in oklch, var(--txt-color) 65%, var(--surface-color));
 	}
+
+	&:focus-visible {
+		outline: 2px solid var(--accent-color);
+		color: var(--accent-color);
+	}
 }
 
 body {
@@ -283,6 +288,20 @@ dialog {
 			fill: var(--txt-color);
 			transform: rotate(90deg) scaleX(0.8);
 		}
+
+		&:focus-visible {
+			filter: drop-shadow(1px 1px var(--accent-color));
+			outline: none;
+			&::before {
+				content: "";
+				position: absolute;
+				height: 90%;
+				width: 90%;
+				border: 3px solid var(--accent-color);
+				border-radius: 75%;
+				margin-top: -10%;
+			}
+		}
 	}
 }
 
@@ -378,6 +397,7 @@ dialog {
 				padding-left: 30px;
 				width: calc(100% + 22px);
 			}
+
 			&:focus-visible {
 				text-decoration: underline;
 			}
@@ -408,10 +428,6 @@ dialog {
 				#difficulty__chart {
 					background-color: color-mix(in oklch, var(--bg-color), var(--surface-color));
 				}
-			}
-
-			.dialects label:has(input:focus-visible) {
-				outline: 2px solid var(--txt-color);
 			}
 		}
 	}
@@ -607,6 +623,10 @@ dialog {
 					background-color: var(--accent-color);
 					color: var(--surface-color);
 				}
+
+				&:has(input:focus-visible) {
+					outline: 2px solid var(--txt-color);
+				}
 			}
 		}
 
@@ -660,7 +680,6 @@ dialog {
 	}
 }
 
-
 aside {
 	z-index: 1;
 	position: absolute;
@@ -685,7 +704,6 @@ aside {
 		}
 	}
 }
-
 
 dialog[open] {
 	animation: dialogFadeIn 0.15s ease-out;
