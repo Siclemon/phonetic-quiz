@@ -5,7 +5,7 @@
 }
 
 @font-face {
-	font-family: charis boldita;
+	font-family: "charis boldita";
 	src: url(./assets/fonts/CharisSIL-BoldItalic.ttf);
 	font-display: swap;
 }
@@ -77,8 +77,8 @@ button {
 
 	&::after {
 		background:
-			linear-gradient(to bottom, var(--dash-color) 11px, transparent 11px) 2px 0px repeat-y,
-			linear-gradient(to bottom, var(--dash-color) 11px, transparent 11px) calc(100% - 2px) 0px repeat-y;
+			linear-gradient(to bottom, var(--dash-color) 11px, transparent 11px) 2px 0 repeat-y,
+			linear-gradient(to bottom, var(--dash-color) 11px, transparent 11px) calc(100% - 2px) 0 repeat-y;
 		background-size: 1px 20px;
 	}
 
@@ -159,8 +159,6 @@ button {
 }
 
 #word-tooltip-btn {
-	/* margin: auto;
-	display: block; */
 	position-anchor: --input;
 	position-area: bottom span-right;
 	position: absolute;
@@ -317,7 +315,7 @@ form {
 					list-style: "➤";
 
 					&::marker {
-						color: var(--accent-color)
+						color: var(--accent-color);
 					}
 				}
 
@@ -558,8 +556,6 @@ dialog {
 				text-decoration: underline;
 			}
 
-			output {}
-
 			/* reset the browser look */
 			.slider {
 				--track-height: 9px;
@@ -578,7 +574,6 @@ dialog {
 				max-width: 100%;
 				height: var(--thumb-size);
 				min-height: 20px;
-				margin: 0;
 				background: transparent;
 				cursor: pointer;
 				margin: auto;
