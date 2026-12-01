@@ -17,6 +17,7 @@
 	--accent-color: #92374D;
 	--correct-color: #30812a;
 	--incorrect-color: #c5383b;
+	--shadow-color: #0004;
 	--font: charis, serif;
 }
 
@@ -126,7 +127,7 @@ button {
 
 .tooltip {
 	filter:
-		drop-shadow(-0.5px -0.5px 0 var(--surface-color)) drop-shadow(0.5px -0.5px 0 var(--surface-color)) drop-shadow(-0.5px 0.5px 0 var(--surface-color)) drop-shadow(0.5px 0.5px 0 var(--surface-color)) drop-shadow(0.5px 0.5px 5px #0004);
+		drop-shadow(-0.5px -0.5px 0 var(--surface-color)) drop-shadow(0.5px -0.5px 0 var(--surface-color)) drop-shadow(-0.5px 0.5px 0 var(--surface-color)) drop-shadow(0.5px 0.5px 0 var(--surface-color)) drop-shadow(0.5px 0.5px 5px var(--shadow-color));
 	position-area: top;
 	background: none;
 	border: none;
@@ -264,7 +265,7 @@ form {
 		border-radius: 3px;
 		margin-bottom: 12px;
 		padding-bottom: 12px;
-		box-shadow: 1px 1px 5px 1px #0003;
+		box-shadow: 1px 1px 5px 1px var(--shadow-color);
 		background-color: var(--surface-color);
 
 		header {
@@ -609,7 +610,7 @@ dialog {
 				background: var(--thumb-color);
 				border: var(--thumb-border) solid var(--track-color);
 				border-radius: 50%;
-				box-shadow: 0 0 1px 1px #0004;
+				box-shadow: 0 0 1px 1px var(--shadow-color);
 			}
 
 			.slider:focus-visible::-webkit-slider-thumb {
@@ -639,7 +640,7 @@ dialog {
 				background: var(--thumb-color);
 				border: var(--thumb-border) solid var(--track-color);
 				border-radius: 50%;
-				box-shadow: 0 0 1px 1px #0004;
+				box-shadow: 0 0 1px 1px var(--shadow-color);
 			}
 
 			.slider:focus-visible::-moz-range-thumb {
