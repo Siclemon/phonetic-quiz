@@ -1,4 +1,4 @@
-import type { GameObject, Word } from "../types/interfaces";
+import type { GameObject, Pronunciation, Word } from "../types/interfaces";
 
 export function answerFeedback(correct: boolean, input: HTMLInputElement): void {
     input.classList.toggle('correct', correct);
@@ -40,28 +40,25 @@ export function endLoadingScreen(): void {
 }
 
 export function showWord(word: Word): void {
-    const btn = document.createElement('button');
     const tooltipWrapper = document.createElement('div');
-    const tooltip = document.createElement('div');
-    tooltipWrapper.appendChild(tooltip);
+    tooltipWrapper.id = 'word-tooltip';
     tooltipWrapper.popover = 'auto';
     tooltipWrapper.classList.add('tooltip', 'up');
-    tooltipWrapper.id = 'word-tooltip';
-    btn.classList.add('tooltip__btn');
-    btn.popoverTargetElement = tooltipWrapper;
-    btn.setAttribute('popovertarget', 'word-tooltip')
-    btn.id = 'word-tooltip-btn'
-    btn.textContent = word.word;
+    const tooltip = document.createElement('div');
+    tooltip.appendChild(createPronunciationsUList(word.pronunciations));
+    tooltipWrapper.appendChild(tooltip);
+    const btn = document.createElement('button');
+    btn.setAttribute('popovertarget', tooltipWrapper.id)
     btn.type = 'button';
-    document.querySelector('form')?.after(tooltipWrapper);
-    document.querySelector('form')?.after(btn);
-    // tooltip.textContent = JSON.stringify(word.pronunciations);
-    tooltip.appendChild(createPronunciationsList2(word));
+    btn.id = 'word-tooltip-btn'
+    btn.classList.add('tooltip__btn');
+    btn.textContent = word.word;
+    document.getElementById('game')?.after(tooltipWrapper, btn);
 }
 
-function createPronunciationsList2(word: Word): HTMLUListElement {
+function createPronunciationsUList(pronunciations: Pronunciation[]): HTMLUListElement {
     const ul = document.createElement('ul');
-    for (const pron of word.pronunciations) {
+    for (const pron of pronunciations) {
         const li = document.createElement('li');
         li.textContent = pron.ipa;
 
