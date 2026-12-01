@@ -37,6 +37,14 @@ export function endLoadingScreen(): void {
         panels[0]?.remove();
         panels[1]?.remove();
     }, 1000);
+    Promise.allSettled(dialog.getAnimations().map(anim => anim.finished)).then(() => {
+        dialog.classList.remove('fadeOut');
+        dialog.close();
+    });
+    Promise.allSettled(dialog.getAnimations().map(anim => anim.finished)).then(() => {
+        dialog.classList.remove('fadeOut');
+        dialog.close();
+    });
 }
 
 export function showWord(word: Word): void {
