@@ -72,5 +72,6 @@ function createPronunciationsUList(pronunciations: Pronunciation[]): HTMLUListEl
 }
 
 export function clearWordInfo(): void {
+    document.getElementById('word-tooltip')?.remove();
     document.getElementById('word-tooltip-btn')?.remove();
 }
