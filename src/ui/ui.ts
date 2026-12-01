@@ -1,7 +1,8 @@
-import type { GameObject } from "../types/interfaces";
+import type { GameObject, Pronunciation, Word } from "../types/interfaces";
 
 export function answerFeedback(correct: boolean, input: HTMLInputElement): void {
-    input.classList = 'form__input ' + (correct ? 'correct' : 'incorrect');
+    input.classList.toggle('correct', correct);
+    input.classList.toggle('incorrect', !correct);
 }
 
 export function resetAnswerFeedback(input: HTMLInputElement): void {
@@ -36,4 +37,41 @@ export function endLoadingScreen(): void {
         panels[0]?.remove();
         panels[1]?.remove();
     }, 1000);
+}
+
+export function showWord(word: Word): void {
+    const tooltipWrapper = document.createElement('div');
+    tooltipWrapper.id = 'word-tooltip';
+    tooltipWrapper.popover = 'auto';
+    tooltipWrapper.classList.add('tooltip', 'up');
+    const tooltip = document.createElement('div');
+    tooltip.appendChild(createPronunciationsUList(word.pronunciations));
+    tooltipWrapper.appendChild(tooltip);
+    const btn = document.createElement('button');
+    btn.setAttribute('popovertarget', tooltipWrapper.id)
+    btn.type = 'button';
+    btn.id = 'word-tooltip-btn'
+    btn.classList.add('tooltip__btn');
+    btn.textContent = word.word;
+    document.getElementById('game')?.after(tooltipWrapper, btn);
+}
+
+function createPronunciationsUList(pronunciations: Pronunciation[]): HTMLUListElement {
+    const ul = document.createElement('ul');
+    for (const pron of pronunciations) {
+        const li = document.createElement('li');
+        li.textContent = pron.ipa;
+
+        if (pron.tags?.length) {
+            const span = document.createElement('span');
+            span.textContent = ' · ' + pron.tags.join(', ');
+            li.appendChild(span);
+        }
+        ul.appendChild(li);
+    }
+    return ul;
+}
+
+export function clearWordInfo(): void {
+    document.getElementById('word-tooltip-btn')?.remove();
 }
