@@ -30,13 +30,12 @@ export function endLoadingScreen(): void {
     
     loadingDiv?.classList.add('loaded');
     panels.forEach(panel => panel.classList.add('loaded'));
-    setTimeout(() => {
+    Promise.allSettled(loadingDiv!.getAnimations().map(anim => anim.finished)).then(() => {
         loadingDiv?.remove();
-    }, 500);
-    setTimeout(() => {
-        panels[0]?.remove();
-        panels[1]?.remove();
-    }, 1000);
+    });
+    panels.forEach(panel =>Promise.allSettled(panel.getAnimations().map(anim => anim.finished)).then(() => {
+        panel.remove();
+    }));
 }
 
 export function showWord(word: Word): void {
@@ -73,5 +72,6 @@ function createPronunciationsUList(pronunciations: Pronunciation[]): HTMLUListEl
 }
 
 export function clearWordInfo(): void {
+    document.getElementById('word-tooltip')?.remove();
     document.getElementById('word-tooltip-btn')?.remove();
 }

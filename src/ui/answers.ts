@@ -9,7 +9,6 @@ export function showAnswers(gameObject: GameObject) {
 
 function showAnswer(word: Word, index: number, pron: string) {
     const art = document.createElement('article') as HTMLElement;
-    // art.classList.add('paper');
     const header = art.appendChild(document.createElement('header') as HTMLElement);
     header.textContent = word.word;
 
@@ -28,7 +27,7 @@ function createMeaningsList(word: Word, index: number): HTMLOListElement {
         ol.appendChild(li);
     }
     ol.id = `olM${index}`;
-    ol.classList = 'hidden';
+    ol.classList.add('hidden');
     return ol;
 }
 
@@ -43,7 +42,7 @@ function createPronunciationsList(word: Word, index: number, givenPronunciation:
         if (pron.tags)
             for (const tag of pron.tags) {
                 const tagSpan = document.createElement('span') as HTMLSpanElement;
-                tagSpan.classList = 'tag';
+                tagSpan.classList.add('tag');
                 tagSpan.textContent = tag;
                 lidiv.appendChild(tagSpan);
             }
@@ -52,7 +51,7 @@ function createPronunciationsList(word: Word, index: number, givenPronunciation:
         ol.appendChild(li);
     }
     ol.id = `olP${index}`;
-    ol.classList = 'hidden';
+    ol.classList.add('hidden');
     return ol;
 }
 
@@ -70,7 +69,6 @@ function createButton(type: string, index: number): HTMLLabelElement {
     const label = document.createElement('label') as HTMLLabelElement;
     label.htmlFor = `${type}-${index}`;
     label.textContent = type;
-    // label.classList.add('paper');
     const inp = document.createElement('input') as HTMLInputElement;
     inp.type = 'checkbox';
     inp.id = `${type}-${index}`;
