@@ -1,5 +1,5 @@
 import type { Word, GameObject } from './types/interfaces.ts';
-import { answerFeedback, updateButtonContent, showFirstMeanings, setupForm, endLoadingScreen, resetAnswerFeedback } from './ui/ui.ts';
+import { answerFeedback, updateButtonContent, showFirstMeanings, setupForm, endLoadingScreen, resetAnswerFeedback, clearWordInfo } from './ui/ui.ts';
 import { getGameObject, isCorrect, showWordInfo } from './game/game.ts';
 import { showAnswers, clearAnswers } from './ui/answers.ts';
 import { setupSettingsDialog } from './game/settings.ts';
@@ -43,6 +43,7 @@ async function main() {
             setupForm(gameObject, input, label);
             resetAnswerFeedback(input);
             clearAnswers();
+            clearWordInfo();
         }
 
         guessing = !guessing;

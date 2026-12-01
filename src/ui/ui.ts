@@ -59,11 +59,10 @@ export function showWord(word: Word): void {
     tooltip.appendChild(createPronunciationsList2(word));
 }
 
-function createPronunciationsList2(word: Word) {
-    const ol = document.createElement('ul');
+function createPronunciationsList2(word: Word): HTMLUListElement {
+    const ul = document.createElement('ul');
     for (const pron of word.pronunciations) {
         const li = document.createElement('li');
-
         li.textContent = pron.ipa;
 
         if (pron.tags?.length) {
@@ -71,8 +70,11 @@ function createPronunciationsList2(word: Word) {
             span.textContent = ' · ' + pron.tags.join(', ');
             li.appendChild(span);
         }
-
-        ol.appendChild(li);
+        ul.appendChild(li);
     }
-    return ol;
+    return ul;
+}
+
+export function clearWordInfo(): void {
+    document.getElementById('word-tooltip-btn')?.remove();
 }
