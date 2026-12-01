@@ -80,7 +80,7 @@ function isPreferred(pron: Pronunciation, preferredTags: string[]): boolean {
 }
 
 export function showWordInfo(guess: string, dictionary: Word[]): void {
-    const word = dictionary.find(word => word.word === guess);
+    const word = dictionary.find(word => word.word === guess.trim().toLowerCase());
     if (!word) return;
     showWord(word);
 }
